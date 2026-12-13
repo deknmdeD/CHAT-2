@@ -1,0 +1,8 @@
+{
+  "name": "docvault",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Защищённое файловое хранилище с оконным интерфейсом и бесконечным холстом",
+  "scripts": { "dev": "netlify dev" },
+  "dependencies": { "@netlify/blobs": "^8.1.0" }
+}

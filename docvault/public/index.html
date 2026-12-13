@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="color-scheme" content="light">
+<title>DocVault — защищённое хранилище документов</title>
+<link rel="stylesheet" href="css/app.css">
+<link rel="stylesheet" href="css/viewer.css">
+</head>
+<body>
+
+<!-- Вход в сеанс -->
+<main id="login" class="screen login">
+  <div class="lg-brand"><span id="lgBrandIc"></span><div><b>DocVault</b><small>Защищённое хранилище документов</small></div></div>
+  <form id="loginForm" class="lg-card" autocomplete="off" novalidate>
+    <div class="lg-avatar" id="lgAvatar"></div>
+    <h1>Вход в сеанс</h1>
+    <label class="lg-f"><span>Логин</span>
+      <input id="lgName" type="text" autocomplete="off" spellcheck="false" maxlength="64" placeholder="Любое имя пользователя"></label>
+    <label class="lg-f"><span>Код сеанса</span>
+      <span class="pw"><input id="lgCode" type="password" autocomplete="new-password" spellcheck="false" maxlength="256" placeholder="Не менее 8 символов">
+        <button type="button" id="lgEye" tabindex="-1" title="Показать или скрыть код"></button></span></label>
+    <div class="meter" id="lgMeter" data-v="0"><i></i><i></i><i></i><i></i></div>
+    <div class="meter-t" id="lgMeterT"></div>
+    <button type="submit" class="lg-go" id="lgGo">Войти</button>
+    <div id="lgMsg" class="lg-msg" role="status" aria-live="polite"></div>
+  </form>
+  <div class="lg-foot"><span id="lgLock"></span>Данные шифруются на устройстве (AES-256-GCM) до отправки на сервер. Код сеанса нигде не хранится.</div>
+</main>
+
+<!-- Рабочий стол -->
+<div id="shell" hidden>
+  <div id="desktop">
+    <div id="canvas"></div>
+    <div id="icons">
+      <div class="dicon" id="iconDocs" data-open="root" tabindex="0"><div class="dicon-img"></div><div class="dicon-t">Документы</div></div>
+      <div class="dicon" id="iconBin" data-open="trash" tabindex="0"><div class="dicon-img"></div><div class="dicon-t">Корзина</div></div>
+    </div>
+    <div id="world"></div>
+    <div id="screen"></div>
+  </div>
+
+  <div id="popStack"><div id="transfers"></div><div id="balloon" class="balloon"></div></div>
+
+  <div id="startMenu">
+    <div class="sm-body">
+      <div class="sm-left">
+        <div id="startLeft"></div>
+        <label class="sm-search"><input id="startSearch" type="search" placeholder="Найти файл" autocomplete="off" spellcheck="false"><span id="startSearchIc"></span></label>
+      </div>
+      <div class="sm-right" id="startRight">
+        <div class="sm-user"><span id="startAvatar"></span><b id="startUser"></b></div>
+        <button type="button" data-act="docs" data-ic="u-open">Документы</button>
+        <button type="button" data-act="trash" data-ic="u-trash">Корзина</button>
+        <button type="button" data-act="upload" data-ic="u-upload">Загрузить файлы…</button>
+        <div class="sm-sep"></div>
+        <button type="button" data-act="fit" data-ic="u-fit">Показать все окна на холсте</button>
+        <button type="button" data-act="pin" data-ic="u-pin">Новые окна: холст / поверх</button>
+        <button type="button" data-act="min" data-ic="u-desktop">Свернуть все окна</button>
+      </div>
+    </div>
+    <div class="sm-foot"><button type="button" id="btnLogoff" class="sm-off">Завершение сеанса</button></div>
+  </div>
+
+  <div id="taskbar">
+    <button type="button" id="startOrb" class="orb" title="Пуск"></button>
+    <div id="tasks"></div>
+    <div class="tray">
+      <button type="button" id="trayPin" class="tray-b"></button>
+      <button type="button" id="trayZoom" class="tray-z" title="Масштаб холста. Нажмите, чтобы вернуть 100%">100%</button>
+      <button type="button" id="traySync" class="tray-b"></button>
+      <div class="clock"><span id="clockT"></span><span id="clockD"></span></div>
+      <button type="button" id="showDesk" class="showdesk" title="Свернуть или восстановить все окна" aria-label="Показать рабочий стол"></button>
+    </div>
+  </div>
+</div>
+
+<!-- Завершение сеанса -->
+<div id="shutdown" class="screen shutdown" hidden><div class="spin"></div><div id="offText">Завершение сеанса</div></div>
+
+<div id="modalRoot"></div>
+<div id="menuRoot"></div>
+<input type="file" id="filePicker" multiple hidden>
+<input type="file" id="dirPicker" webkitdirectory multiple hidden>
+
+<script src="vendor/xlsx.full.min.js"></script>
+<script src="vendor/jszip.min.js"></script>
+<script src="vendor/pdf.min.js"></script>
+<script src="js/viewer.js"></script>
+<script src="js/core.js"></script>
+<script src="js/vault.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/explorer.js"></script>
+<script src="js/desktop.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
